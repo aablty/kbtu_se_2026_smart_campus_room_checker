@@ -37,5 +37,12 @@ export function defaultInterval(now: number): { start: string; end: string } {
     start = now + 1;
     end = Math.min(start + 60, MINUTE_MAX);
   }
+  // No valid (start < end, start > now) interval fits before midnight — e.g.
+  // now is 23:59. Rather than prefill a self-contradictory pair (24:00-24:00)
+  // that immediately fails validation with no user action, leave both blank
+  // so the UI shows its neutral "enter valid times" state instead.
+  if (start >= end) {
+    return { start: "", end: "" };
+  }
   return { start: formatTime(start), end: formatTime(end) };
 }

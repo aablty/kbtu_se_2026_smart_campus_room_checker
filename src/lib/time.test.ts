@@ -24,4 +24,9 @@ describe("time helpers", () => {
   it("keeps the default interval inside the day near midnight", () => {
     expect(defaultInterval(1410)).toEqual({ start: "23:31", end: "24:00" });
   });
+
+  it("returns a blank interval instead of a zero-length 24:00-24:00 default in the last minute of the day", () => {
+    expect(defaultInterval(1439)).toEqual({ start: "", end: "" });
+    expect(defaultInterval(1440)).toEqual({ start: "", end: "" });
+  });
 });

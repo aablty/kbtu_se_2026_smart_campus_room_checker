@@ -38,12 +38,12 @@ export function Timeline({ bookings, candidateStart, candidateEnd, nowMinutes }:
   return (
     <div className="space-y-2">
       <div className="relative h-14 w-full overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200">
-        {blocks.map((blk, i) => {
+        {blocks.map((blk) => {
           const leftPct = (blk.start / DAY_END) * 100;
           const widthPct = ((blk.end - blk.start) / DAY_END) * 100;
           return (
             <div
-              key={i}
+              key={`${blk.kind}-${blk.start}-${blk.end}`}
               className={[
                 "absolute top-0 bottom-0 flex items-center justify-center overflow-hidden px-1 text-[10px] font-medium text-white whitespace-nowrap transition-all",
                 blk.kind === "booked"
