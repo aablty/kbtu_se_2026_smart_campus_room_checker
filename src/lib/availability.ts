@@ -55,9 +55,10 @@ export function checkAvailability(
   }
 
   if (end - start > MAX_DURATION) {
+    const over = end - start - MAX_DURATION;
     return {
       decision: "unavailable",
-      reason: `Booking is ${end - start} minutes, which exceeds the 120-minute limit.`,
+      reason: `Booking is ${end - start} minutes, which is ${over} minute${over === 1 ? "" : "s"} over the ${MAX_DURATION}-minute limit. Shorten it by at least ${over} minute${over === 1 ? "" : "s"}.`,
       reasonCode: "duration-exceeded",
     };
   }

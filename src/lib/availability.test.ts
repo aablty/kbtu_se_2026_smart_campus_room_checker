@@ -91,7 +91,30 @@ describe("checkAvailability — T01-T17", () => {
     const snapshot = cloneBookings(bookings);
     const result = checkAvailability(room, 720, 841, 540);
     expect(result.decision).toBe("unavailable");
-    expect(result.reason).toBe("Booking is 121 minutes, which exceeds the 120-minute limit.");
+    expect(result.reason).toBe(
+      "Booking is 121 minutes, which is 1 minute over the 120-minute limit. Shorten it by at least 1 minute.",
+    );
+    expect(bookings).toEqual(snapshot);
+  });
+
+  it("Issue #2 regression: duration-exceeded message reports the exact overage and stays plural-correct", () => {
+    const bookings = [makeBooking(600, 660)];
+    const room = makeRoom({ bookings });
+    const snapshot = cloneBookings(bookings);
+
+    const exactly120 = checkAvailability(room, 720, 840, 540);
+    expect(exactly120.decision).toBe("available");
+
+    const oneOver = checkAvailability(room, 720, 841, 540);
+    expect(oneOver.reason).toBe(
+      "Booking is 121 minutes, which is 1 minute over the 120-minute limit. Shorten it by at least 1 minute.",
+    );
+
+    const thirtyOver = checkAvailability(room, 720, 870, 540);
+    expect(thirtyOver.reason).toBe(
+      "Booking is 150 minutes, which is 30 minutes over the 120-minute limit. Shorten it by at least 30 minutes.",
+    );
+
     expect(bookings).toEqual(snapshot);
   });
 
